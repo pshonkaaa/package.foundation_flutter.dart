@@ -253,15 +253,18 @@ class _DefaultFloatButtonState extends State<DefaultFloatButton> {
         },
         child: Material(
           color: CupertinoColors.systemGrey,
-          child: IconButton(
-            onPressed: () {
+          child: InkWell(
+            onTap: () {
               menuShowedState.value = !menuShowedState.value;
             },
             hoverColor: CupertinoColors.systemGrey.darken(0.1),
-            icon: SizedBox(
-              width: widget.iconSize,
-              height: widget.iconSize,
-              child: widget.icon,
+            child: Padding(
+              padding: EdgeInsets.all(8),
+              child: SizedBox(
+                width: widget.iconSize,
+                height: widget.iconSize,
+                child: widget.icon,
+              ),
             ),
           ),
         ),
